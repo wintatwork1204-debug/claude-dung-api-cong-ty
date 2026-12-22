@@ -94,9 +94,19 @@ def chon(ra):
         if a.isdigit() and 1 <= int(a) <= len(ra): return ra[int(a) - 1]
 
 
-def main(f):
+def chon_san(ra, so):
+    """Chạy không có bàn phím (Claude cài giúp): một key thì lấy luôn, nhiều key thì đòi nói rõ số mấy."""
+    if not ra: print("Máy này chưa có sẵn key công ty. Người dùng tự chạy bash cai.sh trong terminal để dán key."); return None
+    if so.isdigit() and 1 <= int(so) <= len(ra): return ra[int(so) - 1]
+    if len(ra) == 1 and not so: return ra[0]
+    print("Chọn một key rồi chạy lại: bash cai.sh --dung-san <số>")
+    for i, (cho, d) in enumerate(ra, 1): print(f"  {i}. máy chủ {may(d[URL])}, đang đặt ở: " + "; ".join(cho))
+    return None
+
+
+def main(f, san=None):
     co = {k: v for k, v in tu_shell(doc(f)).items() if v}
-    c = chon(tim())
+    c = chon(tim()) if san is None else chon_san(tim(), san)
     if c:
         cho, d = c
         ghi(f, {**{b: "" for b in (KEY, TOK) if b in co}, **d})
@@ -104,6 +114,7 @@ def main(f):
         cho = [x for x in cho if x.startswith("/")]
         if cho: print("Nên gỡ các dòng ANTHROPIC_… ở " + "; ".join(cho) + ". Còn để đó thì phiên chính chạy bằng API, không bằng tài khoản Claude.")
         return
+    if san is not None: return
     print("\nĐiền key công ty (Enter để bỏ qua, điền sau cũng được).")
     if not co.get(URL):
         v = sach(input("Dán địa chỉ API, hoặc đường dẫn tới file đang có sẵn key và địa chỉ: "))
@@ -120,5 +131,5 @@ def main(f):
 
 
 if __name__ == "__main__":
-    try: main(sys.argv[1])
+    try: main(*sys.argv[1:3])
     except (EOFError, KeyboardInterrupt): print("\nBỏ qua phần điền key.")

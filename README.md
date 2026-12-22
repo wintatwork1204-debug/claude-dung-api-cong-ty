@@ -7,7 +7,21 @@ Bạn vẫn chat với Claude Code trong Antigravity bằng tài khoản Claude 
 - Key API công ty của riêng bạn và địa chỉ API. Máy đã điền sẵn thì khỏi tìm lại; chưa có thì hỏi người cấp key.
 - Đang ở mạng công ty hoặc bật VPN.
 
-## Cài
+## Cách nhanh: để Claude cài
+Mở Claude Code trong Antigravity (đã đăng nhập tài khoản Claude), dán nguyên đoạn này:
+
+```text
+Cài giúp mình bộ https://github.com/wintatwork1204-debug/claude-dung-api-cong-ty
+1. git clone vào ~/claude-dung-api-cong-ty (có rồi thì git pull), đọc README.md, cai.sh, dien_key.py, kiem_may.py trước khi chạy.
+2. Chạy python3 kiem_may.py và nói ngắn gọn máy mình còn thiếu gì.
+3. Chạy bash cai.sh --dung-san. Máy mình có sẵn key và địa chỉ API công ty thì cho phép dùng luôn. Có nhiều key thì hỏi mình chọn số mấy.
+4. Nếu máy chưa có key: bảo mình tự mở terminal chạy bash ~/claude-dung-api-cong-ty/cai.sh để dán key, rồi chờ mình báo xong.
+5. Chạy python3 kiem_may.py --thu-that. Mục nào THIẾU thì sửa theo gợi ý; cần sudo, đăng nhập, hoặc gỡ dòng ANTHROPIC_ ở chỗ cũ thì hỏi mình trước.
+Không mở, không in key hay file trong ~/.claude/secrets, và không bảo mình dán key vào khung chat.
+Xong thì báo ĐỦ hay chưa, và nhắc mình mở phiên Claude mới.
+```
+
+## Tự cài bằng tay
 Mở terminal, chạy:
 
 ```bash
