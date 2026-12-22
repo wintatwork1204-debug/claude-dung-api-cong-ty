@@ -4,7 +4,7 @@ Bạn vẫn chat với Claude Code trong Antigravity bằng tài khoản Claude 
 
 ## Cần có
 - Linux (viết cho Linux Mint, Ubuntu), Antigravity, extension Claude Code đã đăng nhập tài khoản Claude.
-- Key API công ty của riêng bạn và địa chỉ API. Hỏi người cấp key.
+- Key API công ty của riêng bạn và địa chỉ API. Máy đã điền sẵn thì khỏi tìm lại; chưa có thì hỏi người cấp key.
 - Đang ở mạng công ty hoặc bật VPN.
 
 ## Cài
@@ -20,7 +20,11 @@ bash cai.sh           # cài script và luật cho Claude
 Máy chưa có git thì chạy `sudo apt install git curl` trước.
 
 Sau đó:
-1. `cai.sh` hỏi địa chỉ API và key ngay trong terminal; key không hiện ra màn hình. Muốn điền tay hoặc đổi key về sau thì sửa `~/.claude/secrets/claude-cong-ty.env` (mẫu: `claude-cong-ty.env.example`). Đừng dán key vào khung chat.
+1. Phần key, `cai.sh` lo ngay trong terminal, key không hiện ra màn hình:
+   - Máy đã có sẵn key và địa chỉ công ty (trong `.bashrc`, `settings.json` của Claude, cài đặt Antigravity…): nó tự tìm ra và hỏi có dùng luôn không, bấm Enter là xong. Sau đó gỡ các dòng đó ở chỗ cũ, để phiên chính chạy bằng tài khoản Claude.
+   - Key nằm ở file khác: dán đường dẫn file đó.
+   - Máy chưa có: dán địa chỉ, rồi dán key.
+   - Đổi key về sau: sửa `~/.claude/secrets/claude-cong-ty.env` (mẫu: `claude-cong-ty.env.example`). Đừng dán key vào khung chat.
 2. Kiểm lại, có giao thử một việc nhỏ: `python3 kiem_may.py --thu-that`
 3. Báo ĐỦ thì mở phiên Claude mới trong Antigravity và làm việc bình thường.
 
