@@ -20,7 +20,7 @@ bash cai.sh           # cài script và luật cho Claude
 Máy chưa có git thì chạy `sudo apt install git curl` trước.
 
 Sau đó:
-1. Mở file key bằng `xdg-open ~/.claude/secrets/claude-cong-ty.env`, điền key và địa chỉ API, lưu lại. Tự gõ, đừng dán key vào khung chat.
+1. `cai.sh` hỏi địa chỉ API và key ngay trong terminal; key không hiện ra màn hình. Muốn điền tay hoặc đổi key về sau thì sửa `~/.claude/secrets/claude-cong-ty.env` (mẫu: `claude-cong-ty.env.example`). Đừng dán key vào khung chat.
 2. Kiểm lại, có giao thử một việc nhỏ: `python3 kiem_may.py --thu-that`
 3. Báo ĐỦ thì mở phiên Claude mới trong Antigravity và làm việc bình thường.
 
