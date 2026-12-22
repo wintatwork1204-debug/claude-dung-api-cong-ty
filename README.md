@@ -1,0 +1,34 @@
+# Claude tài khoản điều phối, API công ty làm việc
+
+Bạn vẫn chat với Claude Code trong Antigravity bằng tài khoản Claude như thường. Khi có việc nặng, Claude tự giao cho worker chạy bằng API công ty rồi kiểm lại. Không phải chuyển qua lại giữa hai nguồn.
+
+## Cần có
+- Linux (viết cho Linux Mint, Ubuntu), Antigravity, extension Claude Code đã đăng nhập tài khoản Claude.
+- Key API công ty của riêng bạn và địa chỉ API. Hỏi người cấp key.
+- Đang ở mạng công ty hoặc bật VPN.
+
+## Cài
+Mở terminal, chạy:
+
+```bash
+git clone https://github.com/wintatwork1204-debug/claude-dung-api-cong-ty.git ~/claude-dung-api-cong-ty
+cd ~/claude-dung-api-cong-ty
+python3 kiem_may.py   # xem máy còn thiếu gì, chỉ đọc
+bash cai.sh           # cài script và luật cho Claude
+```
+
+Máy chưa có git thì chạy `sudo apt install git curl` trước.
+
+Sau đó:
+1. Mở file key bằng `xdg-open ~/.claude/secrets/claude-cong-ty.env`, điền key và địa chỉ API, lưu lại. Tự gõ, đừng dán key vào khung chat.
+2. Kiểm lại, có giao thử một việc nhỏ: `python3 kiem_may.py --thu-that`
+3. Báo ĐỦ thì mở phiên Claude mới trong Antigravity và làm việc bình thường.
+
+Cập nhật bản mới: `cd ~/claude-dung-api-cong-ty && git pull && bash cai.sh`
+
+Dòng nào báo THIẾU đều có cách sửa ở ngay bên dưới. Kết quả kiểm không chứa key hay email, nên chụp gửi người hỗ trợ được.
+
+## Nên biết
+- Phiên chính vẫn tốn hạn mức tài khoản, chỉ ít hơn. Hết hạn mức thì phiên chính dừng, dù API công ty vẫn chạy.
+- Đừng đặt `ANTHROPIC_API_KEY` trong `.bashrc` hay `settings.json`: cả phiên chính sẽ chuyển sang API. Công cụ kiểm có báo lỗi này.
+- Bỏ cài: xóa đoạn giữa hai dòng `api-cong-ty` trong `~/.claude/CLAUDE.md`, xóa `claude-worker.sh` và `kiem_may.py` trong `~/.claude/bin`, và file key.
